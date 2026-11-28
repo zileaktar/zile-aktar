@@ -87,7 +87,6 @@ export default function KvkkPage() {
         <li>Hesap ve iletişim verileri: hesabınız aktif olduğu sürece; hesap silindiğinde silinir/anonimleştirilir.</li>
         <li>Sipariş ve fatura kayıtları: ilgili mevzuat gereği <b>10 yıl</b> (kişisel bağlantı hesap silinince kesilir, mali kayıt bütünlüğü için saklanır).</li>
         <li>Site güvenliği/log kayıtları: en fazla 1 yıl.</li>
-        <li>Pazarlama izni: izni geri çekene kadar.</li>
       </ul>
 
       <h2>7. Haklarınız (KVKK m.11)</h2>

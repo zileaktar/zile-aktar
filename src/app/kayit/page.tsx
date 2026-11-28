@@ -14,7 +14,6 @@ export default function SignupPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [marketingConsent, setMarketingConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -56,7 +55,7 @@ export default function SignupPage() {
       email,
       password,
       options: {
-        data: { full_name: fullName, marketing_consent: marketingConsent },
+        data: { full_name: fullName },
         captchaToken,
         emailRedirectTo: `${window.location.origin}/hesap-dogrulandi`
       }
@@ -124,17 +123,6 @@ export default function SignupPage() {
           </p>
         )}
 
-        {/* 6563 sayılı Kanun m.6 + Ticari İletişim Yön. m.7: onay isteğe bağlı, varsayılan
-            işaretsiz, gönderen + kanal belirtilmiş, geri alınabilir. Onaylar İYS'ye yüklenmeden
-            pazarlama e-postası GÖNDERİLMEZ. */}
-        <label className="flex items-start gap-2 text-xs text-carbon/60 cursor-pointer">
-          <input type="checkbox" checked={marketingConsent} onChange={(e) => setMarketingConsent(e.target.checked)} className="mt-0.5 accent-primary" />
-          <span>
-            {LEGAL.unvan} ({LEGAL.markaAdi}) tarafından kampanya ve fırsatlarla ilgili tarafıma e-posta ile ticari
-            elektronik ileti gönderilmesine onay veriyorum. (İsteğe bağlıdır; onayımı dilediğim an, gelen her iletideki
-            bağlantıdan veya {LEGAL.eposta} adresine yazarak geri alabilirim.)
-          </span>
-        </label>
         <p className="text-xs text-carbon/60">
           Üye olarak <Link href="/kullanim-kosullari" target="_blank" className="text-primary underline">Site Kullanım Koşulları</Link>&apos;nı
           kabul etmiş olursunuz. Kişisel verileriniz{' '}

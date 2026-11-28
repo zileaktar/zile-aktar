@@ -3,8 +3,7 @@ import { turkishPhoneRegex } from '@/lib/validations/checkout';
 
 export const updateProfileSchema = z.object({
   fullName: z.string().trim().min(3).max(120),
-  phone: z.string().regex(turkishPhoneRegex, 'Telefon 05xxxxxxxxx formatında olmalı.').optional(),
-  marketingConsent: z.boolean()
+  phone: z.string().regex(turkishPhoneRegex, 'Telefon 05xxxxxxxxx formatında olmalı.').optional()
 });
 
 export const addressInputSchema = z.object({
